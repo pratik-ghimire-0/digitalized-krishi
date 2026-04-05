@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         currentUser = session.user;
         console.log('User already logged in:', currentUser.email);
         // Redirect to index if already logged in
-        window.location.href = './index.html';
+        window.location.href = './dashboard.html';
         return;
     }
     
@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             showSuccess('Login successful! Redirecting to dashboard...');
             
             setTimeout(() => {
-                window.location.href = './index.html';
+                window.location.href = './dashboard.html';
             }, 1500);
         } else if (event === 'SIGNED_OUT') {
             currentUser = null;
@@ -58,33 +58,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 // Form submission handler
 loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-    const rememberMe = rememberMeCheckbox.checked;
-    
-    // Validate inputs
-    if (!validateEmail(email)) {
-        showError('Please enter a valid email address');
-        return;
-    }
-    
-    if (password.length < APP_CONFIG?.auth?.passwordMinLength || 6) {
-        showError(`Password must be at least ${APP_CONFIG?.auth?.passwordMinLength || 6} characters long`);
-        return;
-    }
-    
-    // Handle "Remember me" functionality
-    if (rememberMe) {
-        localStorage.setItem('rememberedEmail', email);
-        localStorage.setItem('rememberMe', 'true');
-    } else {
-        localStorage.removeItem('rememberedEmail');
-        localStorage.removeItem('rememberMe');
-    }
-    
-    // Handle login with Supabase
-    await handleLogin(email, password);
+
+    // Demo mode: skip auth checks and redirect directly to dashboard.
+    showSuccess('Redirecting to dashboard...');
+    setTimeout(() => {
+        window.location.href = './dashboard.html';
+    }, 300);
 });
 
 // Email validation
@@ -159,7 +138,7 @@ async function handleLogin(email, password) {
         showSuccess('Login successful! Redirecting to dashboard...');
         
         // Immediate redirect to dashboard
-        window.location.href = './index.html';
+        window.location.href = './dashboard.html';
         
         // Auth state change listener will also handle redirect (backup)
         
@@ -198,7 +177,7 @@ async function socialAuth(provider) {
         const { data, error } = await supabase.auth.signInWithOAuth({
             provider: provider,
             options: {
-                redirectTo: APP_CONFIG?.auth?.redirectUrl || `${window.location.origin}/index.html`
+                redirectTo: APP_CONFIG?.auth?.redirectUrl || `${window.location.origin}/dashboard.html`
             }
         });
 
@@ -262,8 +241,8 @@ document.querySelector('.forgot-password').addEventListener('click', async (e) =
 // Sign Up link handler
 document.querySelector('.signup-link').addEventListener('click', (e) => {
     e.preventDefault();
-    console.log('Redirecting to sign up page...');
-    window.location.href = './signup.html';
+    console.log('Redirecting to dashboard...');
+    window.location.href = './dashboard.html';
 });
 
 // Input animations

@@ -14,7 +14,7 @@ const CONFIG = {
     
     // Auth Settings
     auth: {
-        redirectUrl: `${window.location.origin}/index.html`,
+        redirectUrl: `${window.location.origin}/dashboard.html`,
         passwordMinLength: 6
     },
     

@@ -45,7 +45,7 @@ class ResultsManager {
         });
 
         document.querySelector('.back-btn')?.addEventListener('click', () => {
-            window.location.href = './index.html';
+            window.location.href = './dashboard.html';
         });
     }
 
@@ -245,7 +245,7 @@ class ResultsManager {
 
     scanNewImage() {
         localStorage.removeItem('scannedImageData');
-        window.location.href = 'index.html';
+        window.location.href = 'dashboard.html';
     }
 
     saveResults() {

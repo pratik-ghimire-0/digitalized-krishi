@@ -23,7 +23,7 @@ class ResultsPage {
             this.setupEventListeners();
         } catch (error) {
             console.error('Error loading results:', error);
-            window.location.href = 'index.html';
+            window.location.href = 'dashboard.html';
         }
     }
 
@@ -35,7 +35,7 @@ class ResultsPage {
             
             if (!imageData || !scanResults) {
                 // Don't show error if no data, just redirect back
-                window.location.href = 'index.html';
+                window.location.href = 'dashboard.html';
                 return;
             }
 
@@ -54,7 +54,7 @@ class ResultsPage {
         } catch (error) {
             console.error('Error loading from localStorage:', error);
             // Redirect back instead of showing error
-            window.location.href = 'index.html';
+            window.location.href = 'dashboard.html';
         }
     }
 

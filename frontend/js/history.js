@@ -143,7 +143,7 @@ class ScanHistory {
                     <span class="empty-icon">🌱</span>
                     <h3>No scans yet</h3>
                     <p>Start by scanning your first plant!</p>
-                    <a href="index.html" class="btn btn-primary">Scan Now</a>
+                    <a href="dashboard.html" class="btn btn-primary">Scan Now</a>
                 </div>
             `;
             return;

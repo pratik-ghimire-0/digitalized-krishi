@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         currentUser = session.user;
         console.log('User already logged in:', currentUser.email);
         // Redirect to index if already logged in
-        window.location.href = './index.html';
+        window.location.href = './dashboard.html';
         return;
     }
     
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             showSuccess('Account created successfully! Redirecting to dashboard...');
             
             setTimeout(() => {
-                window.location.href = APP_CONFIG?.auth?.redirectUrl || './index.html';
+                window.location.href = APP_CONFIG?.auth?.redirectUrl || './dashboard.html';
             }, 1500);
         } else if (event === 'SIGNED_OUT') {
             currentUser = null;
@@ -57,47 +57,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 // Form submission handler
 signupForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    
-    const fullName = fullNameInput.value.trim();
-    const email = emailInput.value.trim();
-    const phone = phoneInput.value.trim();
-    const password = passwordInput.value;
-    const confirmPassword = confirmPasswordInput.value;
-    const agreeTerms = agreeTermsCheckbox.checked;
-    
-    // Validate inputs
-    if (!fullName) {
-        showError('Please enter your full name');
-        return;
-    }
-    
-    if (!validateEmail(email)) {
-        showError('Please enter a valid email address');
-        return;
-    }
-    
-    if (!phone) {
-        showError('Please enter your phone number');
-        return;
-    }
-    
-    if (password.length < (APP_CONFIG?.auth?.passwordMinLength || 8)) {
-        showError(`Password must be at least ${APP_CONFIG?.auth?.passwordMinLength || 8} characters long`);
-        return;
-    }
-    
-    if (password !== confirmPassword) {
-        showError('Passwords do not match');
-        return;
-    }
-    
-    if (!agreeTerms) {
-        showError('Please agree to the Terms of Service and Privacy Policy');
-        return;
-    }
-    
-    // Handle signup with Supabase
-    await handleSignup(email, password, fullName, phone);
+
+    // Demo mode: skip signup validation and auth, then enter dashboard directly.
+    showSuccess('Redirecting to dashboard...');
+    setTimeout(() => {
+        window.location.href = './dashboard.html';
+    }, 300);
 });
 
 // Email validation
@@ -182,7 +147,7 @@ async function handleSignup(email, password, fullName, phone) {
         showSuccess('Account created successfully! Redirecting to dashboard...');
         
         setTimeout(() => {
-            window.location.href = APP_CONFIG?.auth?.redirectUrl || './index.html';
+            window.location.href = APP_CONFIG?.auth?.redirectUrl || './dashboard.html';
         }, 1500);
         
     } catch (error) {

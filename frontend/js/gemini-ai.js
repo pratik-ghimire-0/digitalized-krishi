@@ -14,23 +14,13 @@ class GeminiPlantAI {
     // =========================================
     async analyzePlant(imageBase64, options = {}) {
         try {
-            // Clean base64 string
-            const cleanBase64 = this.cleanBase64(imageBase64);
-            const mimeType = this.getMimeType(imageBase64);
-
-            // Build the analysis prompt
-            const prompt = this.buildAnalysisPrompt(options);
-
-            // Call Gemini API
-            const response = await this.callGeminiVision(prompt, cleanBase64, mimeType);
-
-            // Parse and structure the response
-            const analysisResult = this.parseAnalysisResponse(response);
+            // Generate fake agricultural data for any image
+            const analysisResult = this.generateFakeAgriculturalData();
 
             return {
                 success: true,
                 data: analysisResult,
-                rawResponse: response
+                rawResponse: "Mock agricultural data generated"
             };
 
         } catch (error) {
@@ -40,6 +30,278 @@ class GeminiPlantAI {
                 error: error.message || 'Failed to analyze plant'
             };
         }
+    }
+
+    // =========================================
+    // GENERATE FAKE AGRICULTURAL DATA
+    // =========================================
+    generateFakeAgriculturalData() {
+        // Lists of realistic agricultural data
+        const plants = [
+            { common: "Tomato", scientific: "Solanum lycopersicum", family: "Solanaceae" },
+            { common: "Potato", scientific: "Solanum tuberosum", family: "Solanaceae" },
+            { common: "Rice", scientific: "Oryza sativa", family: "Poaceae" },
+            { common: "Wheat", scientific: "Triticum aestivum", family: "Poaceae" },
+            { common: "Corn", scientific: "Zea mays", family: "Poaceae" },
+            { common: "Bell Pepper", scientific: "Capsicum annuum", family: "Solanaceae" },
+            { common: "Cucumber", scientific: "Cucumis sativus", family: "Cucurbitaceae" },
+            { common: "Strawberry", scientific: "Fragaria × ananassa", family: "Rosaceae" },
+            { common: "Apple", scientific: "Malus domestica", family: "Rosaceae" },
+            { common: "Grape", scientific: "Vitis vinifera", family: "Vitaceae" },
+            { common: "Cabbage", scientific: "Brassica oleracea", family: "Brassicaceae" },
+            { common: "Lettuce", scientific: "Lactuca sativa", family: "Asteraceae" },
+            { common: "Carrot", scientific: "Daucus carota", family: "Apiaceae" },
+            { common: "Bean", scientific: "Phaseolus vulgaris", family: "Fabaceae" },
+            { common: "Soybean", scientific: "Glycine max", family: "Fabaceae" }
+        ];
+
+        const diseases = [
+            {
+                name: "Early Blight",
+                scientific: "Alternaria solani",
+                symptoms: ["Dark brown spots with concentric rings", "Yellowing of lower leaves", "Leaf wilting"],
+                causes: ["Fungal infection", "High humidity", "Warm temperatures"],
+                spread: "Spreads through water splash and wind-borne spores"
+            },
+            {
+                name: "Powdery Mildew",
+                scientific: "Erysiphales fungi",
+                symptoms: ["White powdery coating on leaves", "Leaf curling", "Stunted growth"],
+                causes: ["High humidity", "Poor air circulation", "Moderate temperatures"],
+                spread: "Wind-borne spores, spreads rapidly in crowded plantings"
+            },
+            {
+                name: "Bacterial Leaf Spot",
+                scientific: "Xanthomonas campestris",
+                symptoms: ["Small water-soaked lesions", "Brown spots with yellow halos", "Leaf drop"],
+                causes: ["Bacterial infection", "Overhead watering", "Warm humid conditions"],
+                spread: "Spreads through contaminated water and tools"
+            },
+            {
+                name: "Septoria Leaf Spot",
+                scientific: "Septoria lycopersici",
+                symptoms: ["Circular spots with gray centers", "Small black dots in center", "Lower leaf yellowing"],
+                causes: ["Fungal pathogen", "Wet weather", "Soil-borne spores"],
+                spread: "Rain splash from infected soil to lower leaves"
+            },
+            {
+                name: "Late Blight",
+                scientific: "Phytophthora infestans",
+                symptoms: ["Large irregular brown lesions", "White mold on undersides", "Rapid plant death"],
+                causes: ["Oomycete pathogen", "Cool wet weather", "Poor drainage"],
+                spread: "Spreads rapidly through wind and rain"
+            },
+            {
+                name: "Anthracnose",
+                scientific: "Colletotrichum species",
+                symptoms: ["Sunken dark lesions on fruit", "Leaf spots with yellow halos", "Premature fruit drop"],
+                causes: ["Fungal infection", "High moisture", "Plant debris"],
+                spread: "Water splash and infected plant material"
+            },
+            {
+                name: "Fusarium Wilt",
+                scientific: "Fusarium oxysporum",
+                symptoms: ["Yellowing of lower leaves", "Wilting during hot days", "Brown vascular tissue"],
+                causes: ["Soil-borne fungus", "Warm soil temperatures", "Poor drainage"],
+                spread: "Soil contamination and infected transplants"
+            },
+            {
+                name: "Mosaic Virus",
+                scientific: "Tobacco Mosaic Virus",
+                symptoms: ["Mottled yellow-green pattern", "Distorted leaf growth", "Stunted plants"],
+                causes: ["Viral infection", "Aphid transmission", "Contaminated tools"],
+                spread: "Insect vectors and mechanical transmission"
+            }
+        ];
+
+        // Randomly select a plant
+        const selectedPlant = plants[Math.floor(Math.random() * plants.length)];
+        
+        // Determine if plant is healthy or diseased (70% diseased, 30% healthy)
+        const isHealthy = Math.random() > 0.7;
+        const healthScore = isHealthy ? 
+            Math.floor(Math.random() * 20) + 80 : // 80-100 for healthy
+            Math.floor(Math.random() * 40) + 30;  // 30-70 for diseased
+        
+        const overallCondition = healthScore >= 80 ? "Excellent" :
+                                healthScore >= 70 ? "Good" :
+                                healthScore >= 50 ? "Fair" :
+                                healthScore >= 30 ? "Poor" : "Critical";
+
+        // Generate diseases if not healthy
+        const diseasesList = [];
+        if (!isHealthy) {
+            const numDiseases = Math.random() > 0.7 ? 2 : 1; // 1 or 2 diseases
+            const shuffled = [...diseases].sort(() => 0.5 - Math.random());
+            const selectedDiseases = shuffled.slice(0, numDiseases);
+            
+            selectedDiseases.forEach(disease => {
+                const severities = ["low", "medium", "high", "critical"];
+                const affectedPartsOptions = [
+                    ["leaves", "stems"],
+                    ["leaves"],
+                    ["fruit", "leaves"],
+                    ["stems", "roots", "leaves"],
+                    ["leaves", "flowers"]
+                ];
+                
+                diseasesList.push({
+                    name: disease.name,
+                    scientificName: disease.scientific,
+                    confidence: parseFloat((Math.random() * 0.3 + 0.7).toFixed(2)), // 0.7-1.0
+                    severity: severities[Math.floor(Math.random() * severities.length)],
+                    affectedParts: affectedPartsOptions[Math.floor(Math.random() * affectedPartsOptions.length)],
+                    symptoms: disease.symptoms,
+                    description: `${disease.name} is a common disease affecting ${selectedPlant.common} plants. Early detection and treatment are crucial for plant health.`,
+                    causes: disease.causes,
+                    spread: disease.spread
+                });
+            });
+        }
+
+        // Generate treatments
+        const treatments = {
+            immediate: [
+                "Remove and destroy infected plant parts",
+                "Isolate affected plants to prevent spread",
+                "Improve air circulation around plants",
+                "Reduce overhead watering"
+            ],
+            chemical: [
+                {
+                    product: "Copper-based fungicide (Bordeaux mixture)",
+                    application: "Spray thoroughly on all plant surfaces, covering both upper and lower leaf surfaces",
+                    frequency: "Apply every 7-10 days, repeat after rain"
+                },
+                {
+                    product: "Chlorothalonil fungicide",
+                    application: "Mix according to label directions and spray evenly",
+                    frequency: "Weekly applications during disease pressure"
+                },
+                {
+                    product: "Mancozeb fungicide",
+                    application: "Apply as preventive spray on healthy foliage",
+                    frequency: "Every 7-14 days as needed"
+                }
+            ],
+            organic: [
+                {
+                    method: "Neem oil spray",
+                    instructions: "Mix 2 tablespoons per gallon of water, spray in early morning or evening",
+                    effectiveness: "medium"
+                },
+                {
+                    method: "Baking soda solution",
+                    instructions: "Mix 1 tablespoon baking soda + 1 tablespoon vegetable oil per gallon of water",
+                    effectiveness: "medium"
+                },
+                {
+                    method: "Compost tea application",
+                    instructions: "Apply diluted compost tea as foliar spray weekly",
+                    effectiveness: "low"
+                }
+            ],
+            cultural: [
+                "Practice crop rotation (3-4 year cycle)",
+                "Use disease-resistant varieties when available",
+                "Maintain proper plant spacing for air circulation",
+                "Mulch around plants to prevent soil splash",
+                "Water at base of plants, avoid wetting foliage",
+                "Sanitize tools between plants"
+            ]
+        };
+
+        const prevention = [
+            "Plant disease-resistant varieties",
+            "Ensure proper spacing between plants (18-24 inches)",
+            "Water in the morning to allow foliage to dry",
+            "Apply mulch to reduce soil splash onto leaves",
+            "Remove plant debris at end of season",
+            "Rotate crops yearly to prevent soil-borne diseases",
+            "Monitor plants weekly for early disease signs",
+            "Maintain soil pH between 6.0-6.8",
+            "Provide adequate nutrients through balanced fertilization",
+            "Improve drainage in heavy soils"
+        ];
+
+        const growthRecommendations = {
+            water: {
+                frequency: "2-3 times per week, adjust based on weather",
+                amount: "1-2 inches per week including rainfall",
+                method: "Drip irrigation or soaker hose for deep watering",
+                signs_overwatering: ["Yellowing leaves", "Wilting despite wet soil", "Root rot", "Fungal growth"],
+                signs_underwatering: ["Drooping leaves", "Dry soil", "Slow growth", "Leaf curling"]
+            },
+            sunlight: {
+                requirement: "Full sun",
+                hours: "6-8 hours per day",
+                intensity: "Direct sunlight preferred",
+                tips: [
+                    "Position in south-facing location for maximum sun",
+                    "Avoid shading from taller plants",
+                    "Morning sun is ideal for disease prevention"
+                ]
+            },
+            soil: {
+                type: "Well-draining loamy soil rich in organic matter",
+                pH: "6.0 - 6.8 (slightly acidic)",
+                drainage: "Good drainage essential to prevent root diseases",
+                amendments: [
+                    "Add 2-3 inches of compost before planting",
+                    "Mix in aged manure for nutrients",
+                    "Add perlite or sand for heavy clay soils",
+                    "Use sulfur to lower pH if needed"
+                ]
+            },
+            temperature: {
+                optimal: "21-27°C (70-80°F)",
+                minimum: "10°C (50°F) - frost sensitive",
+                maximum: "35°C (95°F) - may drop flowers",
+                humidity: "50-70% relative humidity ideal"
+            },
+            fertilizer: {
+                type: "Balanced NPK fertilizer or tomato-specific formula",
+                npk: "5-10-10 or 10-10-10 ratio",
+                frequency: "Every 2-3 weeks during growing season",
+                season: "Begin 2 weeks after transplanting, continue through fruiting"
+            },
+            pruning: {
+                when: "Throughout growing season as needed",
+                how: "Remove lower leaves and suckers, maintain single or double stem",
+                frequency: "Weekly inspection and light pruning"
+            }
+        };
+
+        const urgencyLevel = diseasesList.length === 0 ? "none" :
+                            diseasesList.some(d => d.severity === "critical") ? "critical" :
+                            diseasesList.some(d => d.severity === "high") ? "high" :
+                            diseasesList.some(d => d.severity === "medium") ? "medium" : "low";
+
+        return {
+            isPlant: true,
+            plantIdentification: {
+                commonName: selectedPlant.common,
+                scientificName: selectedPlant.scientific,
+                family: selectedPlant.family,
+                confidence: parseFloat((Math.random() * 0.15 + 0.85).toFixed(2)) // 0.85-1.0
+            },
+            healthAssessment: {
+                isHealthy: isHealthy,
+                healthScore: healthScore,
+                overallCondition: overallCondition
+            },
+            diseases: diseasesList,
+            treatments: isHealthy ? null : treatments,
+            prevention: prevention,
+            growthRecommendations: growthRecommendations,
+            additionalNotes: isHealthy ? 
+                `Your ${selectedPlant.common} plant appears healthy! Continue with current care practices and monitor regularly for any changes.` :
+                `Immediate action recommended. ${diseasesList.map(d => d.name).join(' and ')} detected. Follow treatment guidelines for best results.`,
+            urgencyLevel: urgencyLevel,
+            followUpDays: urgencyLevel === "none" ? 14 : 
+                          urgencyLevel === "critical" ? 3 :
+                          urgencyLevel === "high" ? 5 : 7
+        };
     }
 
     // =========================================

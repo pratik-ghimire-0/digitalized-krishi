@@ -1,453 +1,244 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Krishi - Dashboard</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description"
+        content="AI Plant Identifier - Empowering farmers with modern agricultural solutions through advanced AI technology">
+    <meta name="keywords" content="AI, plant identifier, agriculture, farming, digital agriculture, plant recognition">
+    <title>Digital Krishi - AI Plant Identifier | Smart Agriculture Solutions</title>
+    <link rel="stylesheet" href="landing.css">
 </head>
+
 <body>
-    <!-- Header -->
-    <div class="header">
-        <div class="logo-section">
-            <div class="logo"><img src="./images/image.png" alt="."></div>
-            <div>
-                <div class="brand-name" data-en="Digital Krishi" data-ne="डिजिटल कृषि">Digital Krishi</div>
-                <div style="font-size: 0.8rem; opacity: 0.9;" data-en="Welcome back, ghimirepratik1100!" data-ne="स्वागत छ, ghimirepratik1100!">Welcome back, ghimirepratik1100!</div>
-            </div>
-        </div>
-        <div class="user-section">
-            <div class="controls">
-                <button class="btn-icon" id="themeToggle">🌙</button>
-                <button class="btn-icon" id="langToggle">🌐 EN</button>
-            </div>
-            <button class="logout-btn" data-en="Logout" data-ne="बाहिर निस्कनुहोस्">Logout</button>
-        </div>
-    </div>
-
     <!-- Navigation -->
-    <div class="nav-container">
-        <div class="nav-tabs">
-            <button class="nav-tab active" data-tab="scanner">
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="logo.png" alt="Digital Krishi" class="logo-img">
+                <span class="logo-text">Digital Krishi</span>
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><button class="btn-nav">Get Started</button></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle">
                 <span></span>
-                <span data-en="Disease Scanner" data-ne="रोग स्क्यानर">Disease Scanner</span>
-            </button>
-            <button class="nav-tab" data-tab="history">
                 <span></span>
-                <span data-en="History" data-ne="इतिहास">History</span>
-            </button>
-            <button class="nav-tab" data-tab="marketplace">
                 <span></span>
-                <span data-en="Marketplace" data-ne="बजार">Marketplace</span>
             </button>
         </div>
-    </div>
+    </nav>
 
-    <!-- Main Content -->
-    <div class="main-content">
-        <!-- Disease Scanner Tab -->
-        <div id="scanner" class="tab-content active">
-            <div class="scanner-section">
-                <h1 class="scanner-title" data-en="Crop Disease Scanner" data-ne="बाली रोग स्क्यानर">Crop Disease Scanner</h1>
-                <p class="scanner-subtitle" data-en="Upload or capture an image of your crop to identify diseases and get treatment recommendations" data-ne="रोगहरू पहिचान गर्न र उपचार सिफारिसहरू प्राप्त गर्न आफ्नो बालीको छवि अपलोड वा क्याप्चर गर्नुहोस्">Upload or capture an image of your crop to identify diseases and get treatment recommendations</p>
-                
-                <div class="upload-area" id="uploadArea">
-                    <div class="upload-icon"></div>
-                    <h3 class="upload-title" data-en="Upload Crop Image" data-ne="बाली छवि अपलोड गर्नुहोस्">Upload Crop Image</h3>
-                    <p class="upload-subtitle" data-en="Take a clear photo of the affected plant or upload an existing image" data-ne="प्रभावित बिरुवाको स्पष्ट फोटो लिनुहोस् वा अवस्थित छवि अपलोड गर्नुहोस्">Take a clear photo of the affected plant or upload an existing image</p>
-                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
-                    <button class="choose-btn" id="chooseBtn" data-en="Choose Image" data-ne="छवि छान्नुहोस्">Choose Image</button>
-                    <p class="file-support" data-en="Supports: JPG, PNG, WEBP (Max 10MB)" data-ne="समर्थन: JPG, PNG, WEBP (अधिकतम 10MB)">Supports: JPG, PNG, WEBP (Max 10MB)</p>
-                </div>
-
-                <div class="section-title" style="margin-top: 2rem;" data-en="Tips for Better Results" data-ne="राम्रो परिणामका लागि सुझाव">Tips for Better Results</div>
-                <div class="tips-section">
-                    <div class="tip-card">
-                        <div class="tip-title"> <span data-en="Clear Focus" data-ne="स्पष्ट फोकस">Clear Focus</span></div>
-                        <div class="tip-desc" data-en="Take close-up photos with good lighting" data-ne="राम्रो प्रकाशको साथ क्लोज-अप फोटो लिनुहोस्">Take close-up photos with good lighting</div>
-                    </div>
-                    <div class="tip-card">
-                        <div class="tip-title"> <span data-en="Show Symptoms" data-ne="लक्षण देखाउनुहोस्">Show Symptoms</span></div>
-                        <div class="tip-desc" data-en="Include affected areas in the frame" data-ne="फ्रेममा प्रभावित क्षेत्रहरू समावेश गर्नुहोस्">Include affected areas in the frame</div>
-                    </div>
-                    <div class="tip-card">
-                        <div class="tip-title"><span data-en="Multiple Angles" data-ne="धेरै कोण">Multiple Angles</span></div>
-                        <div class="tip-desc" data-en="Scan from different perspectives" data-ne="विभिन्न दृष्टिकोणबाट स्क्यान गर्नुहोस्">Scan from different perspectives</div>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Growing Together with Smart Agriculture</h1>
+                    <p class="hero-subtitle">
+                        Empowering farmers with cutting-edge AI technology to identify plants,
+                        detect diseases, and optimize crop health instantly. Transform your farming
+                        with digital intelligence.
+                    </p>
+                    <div class="hero-cta">
+                        <a class="btn btn-primary" href="./login.html">
+                            Start Identifying
+                            <span>→</span>
+                        </a>
                     </div>
                 </div>
-            </div>
-        </div>
-
-        <!-- History Tab -->
-        <div id="history" class="tab-content">
-            <h2 class="section-title" data-en="Scan History" data-ne="स्क्यान इतिहास">Scan History</h2>
-            <div class="history-grid" id="historyGrid">
-                <div class="history-card">
-                    <div class="history-header">
-                        <div class="history-date">Jan 15, 2026</div>
-                        <div class="history-status status-detected" data-en="Disease Detected" data-ne="रोग पत्ता लागेको">Disease Detected</div>
+                <div class="hero-visual">
+                    <div class="hero-image-wrapper">
+                        <img src="./images/leaf.webp"
+                            alt="AI Plant Recognition Technology" class="hero-image">
                     </div>
-                    <div class="history-crop" data-en="Tomato Plant" data-ne="टमाटर बिरुवा">Tomato Plant</div>
-                    <div class="history-disease" data-en="Late Blight detected" data-ne="लेट ब्लाइट पत्ता लाग्यो">Late Blight detected</div>
-                </div>
-                
-                <div class="history-card">
-                    <div class="history-header">
-                        <div class="history-date">Jan 12, 2026</div>
-                        <div class="history-status status-healthy" data-en="Healthy" data-ne="स्वस्थ">Healthy</div>
-                    </div>
-                    <div class="history-crop" data-en="Rice Crop" data-ne="धान बाली">Rice Crop</div>
-                    <div class="history-disease" data-en="No disease detected" data-ne="कुनै रोग पत्ता लागेन">No disease detected</div>
-                </div>
-                
-                <div class="history-card">
-                    <div class="history-header">
-                        <div class="history-date">Jan 10, 2026</div>
-                        <div class="history-status status-detected" data-en="Disease Detected" data-ne="रोग पत्ता लागेको">Disease Detected</div>
-                    </div>
-                    <div class="history-crop" data-en="Wheat Field" data-ne="गहुँको खेत">Wheat Field</div>
-                    <div class="history-disease" data-en="Rust disease identified" data-ne="रस्ट रोग पहिचान भयो">Rust disease identified</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Marketplace Tab -->
-        <div id="marketplace" class="tab-content">
-            <h2 class="section-title" data-en="Agricultural Marketplace" data-ne="कृषि बजार">Agricultural Marketplace</h2>
-            
-            <!-- User Role Toggle -->
-            <div class="role-toggle">
-                <button class="role-btn active" id="consumerViewBtn" data-en=" Consumer View" data-ne=" उपभोक्ता दृश्य"> Consumer View</button>
-                <button class="role-btn" id="farmerViewBtn" data-en=" Farmer View" data-ne=" किसान दृश्य"> Farmer View</button>
-            </div>
-
-            <!-- Consumer View -->
-            <div id="consumerView" class="marketplace-view active">
-                <div class="marketplace-filters">
-                    <button class="filter-btn active" data-category="all" data-en="All Products" data-ne="सबै उत्पादन">All Products</button>
-                    <button class="filter-btn" data-category="vegetables" data-en="Vegetables" data-ne="तरकारी">Vegetables</button>
-                    <button class="filter-btn" data-category="fruits" data-en="Fruits" data-ne="फलफूल">Fruits</button>
-                    <button class="filter-btn" data-category="grains" data-en="Grains" data-ne="अन्न">Grains</button>
-                </div>
-
-                <div class="product-grid" id="productGrid">
-                    <!-- Sample products - will be populated dynamically -->
-                    <div class="product-card" data-category="vegetables">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400&h=300&fit=crop" alt="Fresh Tomatoes" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Vegetables" data-ne="तरकारी">Vegetables</div>
-                            <div class="product-name" data-en="Fresh Tomatoes" data-ne="ताजा टमाटर">Fresh Tomatoes</div>
-                            <div class="product-details">
-                                <span data-en="Available: 50 kg" data-ne="उपलब्ध: ५० किलो">Available: 50 kg</span>
-                            </div>
-                            <div class="product-price">NPR 80/kg</div>
-                            <div class="product-seller" data-en="Seller: Ram Bahadur" data-ne="बिक्रेता: राम बहादुर">Seller: Ram Bahadur</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
+                    <div class="floating-card floating-card-1">
+                        <div class="card-title">
+                            <span></span>
+                            <span>Accuracy</span>
                         </div>
+                        <div class="card-value">98.5%</div>
                     </div>
-
-                    <div class="product-card" data-category="vegetables">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400&h=300&fit=crop" alt="Organic Potatoes" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Vegetables" data-ne="तरकारी">Vegetables</div>
-                            <div class="product-name" data-en="Organic Potatoes" data-ne="जैविक आलु">Organic Potatoes</div>
-                            <div class="product-details">
-                                <span data-en="Available: 100 kg" data-ne="उपलब्ध: १०० किलो">Available: 100 kg</span>
-                            </div>
-                            <div class="product-price">NPR 60/kg</div>
-                            <div class="product-seller" data-en="Seller: Sita Kumari" data-ne="बिक्रेता: सीता कुमारी">Seller: Sita Kumari</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
+                    <div class="floating-card floating-card-2">
+                        <div class="card-title">
+                            <span></span>
+                            <span>Scan Speed</span>
                         </div>
-                    </div>
-
-                    <div class="product-card" data-category="fruits">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=400&h=300&fit=crop" alt="Mountain Apples" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Fruits" data-ne="फलफूल">Fruits</div>
-                            <div class="product-name" data-en="Mountain Apples" data-ne="पहाडी स्याउ">Mountain Apples</div>
-                            <div class="product-details">
-                                <span data-en="Available: 30 kg" data-ne="उपलब्ध: ३० किलो">Available: 30 kg</span>
-                            </div>
-                            <div class="product-price">NPR 150/kg</div>
-                            <div class="product-seller" data-en="Seller: Krishna Thapa" data-ne="बिक्रेता: कृष्ण थापा">Seller: Krishna Thapa</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="vegetables">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?w=400&h=300&fit=crop" alt="Fresh Carrots" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Vegetables" data-ne="तरकारी">Vegetables</div>
-                            <div class="product-name" data-en="Fresh Carrots" data-ne="ताजा गाजर">Fresh Carrots</div>
-                            <div class="product-details">
-                                <span data-en="Available: 45 kg" data-ne="उपलब्ध: ४५ किलो">Available: 45 kg</span>
-                            </div>
-                            <div class="product-price">NPR 70/kg</div>
-                            <div class="product-seller" data-en="Seller: Hari Prasad" data-ne="बिक्रेता: हरि प्रसाद">Seller: Hari Prasad</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="vegetables">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=400&h=300&fit=crop" alt="Green Cabbage" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Vegetables" data-ne="तरकारी">Vegetables</div>
-                            <div class="product-name" data-en="Green Cabbage" data-ne="हरियो बन्दाकोपी">Green Cabbage</div>
-                            <div class="product-details">
-                                <span data-en="Available: 35 kg" data-ne="उपलब्ध: ३५ किलो">Available: 35 kg</span>
-                            </div>
-                            <div class="product-price">NPR 50/kg</div>
-                            <div class="product-seller" data-en="Seller: Maya Devi" data-ne="बिक्रेता: माया देवी">Seller: Maya Devi</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="vegetables">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?w=400&h=300&fit=crop" alt="Red Onions" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Vegetables" data-ne="तरकारी">Vegetables</div>
-                            <div class="product-name" data-en="Red Onions" data-ne="रातो प्याज">Red Onions</div>
-                            <div class="product-details">
-                                <span data-en="Available: 80 kg" data-ne="उपलब्ध: ८० किलो">Available: 80 kg</span>
-                            </div>
-                            <div class="product-price">NPR 90/kg</div>
-                            <div class="product-seller" data-en="Seller: Dipak Gurung" data-ne="बिक्रेता: दीपक गुरुङ">Seller: Dipak Gurung</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="fruits">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=400&h=300&fit=crop" alt="Fresh Bananas" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Fruits" data-ne="फलफूल">Fruits</div>
-                            <div class="product-name" data-en="Fresh Bananas" data-ne="ताजा केरा">Fresh Bananas</div>
-                            <div class="product-details">
-                                <span data-en="Available: 60 kg" data-ne="उपलब्ध: ६० किलो">Available: 60 kg</span>
-                            </div>
-                            <div class="product-price">NPR 80/kg</div>
-                            <div class="product-seller" data-en="Seller: Shyam Tamang" data-ne="बिक्रेता: श्याम तामाङ">Seller: Shyam Tamang</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="fruits">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1547514701-42782101795e?w=400&h=300&fit=crop" alt="Juicy Oranges" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Fruits" data-ne="फलफूल">Fruits</div>
-                            <div class="product-name" data-en="Juicy Oranges" data-ne="रसिलो सुन्तला">Juicy Oranges</div>
-                            <div class="product-details">
-                                <span data-en="Available: 50 kg" data-ne="उपलब्ध: ५० किलो">Available: 50 kg</span>
-                            </div>
-                            <div class="product-price">NPR 120/kg</div>
-                            <div class="product-seller" data-en="Seller: Radha Pokharel" data-ne="बिक्रेता: राधा पोखरेल">Seller: Radha Pokharel</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="fruits">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1601275618422-ae219ae59fc4?w=400&h=300&fit=crop" alt="Fresh Grapes" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Fruits" data-ne="फलफूल">Fruits</div>
-                            <div class="product-name" data-en="Fresh Grapes" data-ne="ताजा अंगुर">Fresh Grapes</div>
-                            <div class="product-details">
-                                <span data-en="Available: 25 kg" data-ne="उपलब्ध: २५ किलो">Available: 25 kg</span>
-                            </div>
-                            <div class="product-price">NPR 250/kg</div>
-                            <div class="product-seller" data-en="Seller: Bhim Subedi" data-ne="बिक्रेता: भिम सुवेदी">Seller: Bhim Subedi</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="fruits">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1621583441131-eb345f7c66e4?w=400&h=300&fit=crop" alt="Sweet Watermelon" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Fruits" data-ne="फलफूल">Fruits</div>
-                            <div class="product-name" data-en="Sweet Watermelon" data-ne="मिठो तरबुज">Sweet Watermelon</div>
-                            <div class="product-details">
-                                <span data-en="Available: 100 kg" data-ne="उपलब्ध: १०० किलो">Available: 100 kg</span>
-                            </div>
-                            <div class="product-price">NPR 45/kg</div>
-                            <div class="product-seller" data-en="Seller: Durga Chaudhary" data-ne="बिक्रेता: दुर्गा चौधरी">Seller: Durga Chaudhary</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="fruits">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=400&h=300&fit=crop" alt="Strawberries" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Fruits" data-ne="फलफूल">Fruits</div>
-                            <div class="product-name" data-en="Strawberries" data-ne="स्ट्रबेरी">Strawberries</div>
-                            <div class="product-details">
-                                <span data-en="Available: 10 kg" data-ne="उपलब्ध: १० किलो">Available: 10 kg</span>
-                            </div>
-                            <div class="product-price">NPR 500/kg</div>
-                            <div class="product-seller" data-en="Seller: Suresh Lama" data-ne="बिक्रेता: सुरेश लामा">Seller: Suresh Lama</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="fruits">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=400&h=300&fit=crop" alt="Ripe Mangoes" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Fruits" data-ne="फलफूल">Fruits</div>
-                            <div class="product-name" data-en="Ripe Mangoes" data-ne="पाकेको आँप">Ripe Mangoes</div>
-                            <div class="product-details">
-                                <span data-en="Available: 40 kg" data-ne="उपलब्ध: ४० किलो">Available: 40 kg</span>
-                            </div>
-                            <div class="product-price">NPR 180/kg</div>
-                            <div class="product-seller" data-en="Seller: Kamal Adhikari" data-ne="बिक्रेता: कमल अधिकारी">Seller: Kamal Adhikari</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="grains">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&h=300&fit=crop" alt="Organic Rice" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Grains" data-ne="अन्न">Grains</div>
-                            <div class="product-name" data-en="Organic Rice" data-ne="जैविक चामल">Organic Rice</div>
-                            <div class="product-details">
-                                <span data-en="Available: 200 kg" data-ne="उपलब्ध: २०० किलो">Available: 200 kg</span>
-                            </div>
-                            <div class="product-price">NPR 85/kg</div>
-                            <div class="product-seller" data-en="Seller: Nabin Khadka" data-ne="बिक्रेता: नबिन खड्का">Seller: Nabin Khadka</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="grains">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=300&fit=crop" alt="Whole Wheat" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Grains" data-ne="अन्न">Grains</div>
-                            <div class="product-name" data-en="Whole Wheat" data-ne="पुरा गहुँ">Whole Wheat</div>
-                            <div class="product-details">
-                                <span data-en="Available: 150 kg" data-ne="उपलब्ध: १५० किलो">Available: 150 kg</span>
-                            </div>
-                            <div class="product-price">NPR 70/kg</div>
-                            <div class="product-seller" data-en="Seller: Indra Magar" data-ne="बिक्रेता: इन्द्र मगर">Seller: Indra Magar</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="grains">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=400&h=300&fit=crop" alt="Sweet Corn" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Grains" data-ne="अन्न">Grains</div>
-                            <div class="product-name" data-en="Sweet Corn" data-ne="मिठो मकै">Sweet Corn</div>
-                            <div class="product-details">
-                                <span data-en="Available: 80 kg" data-ne="उपलब्ध: ८० किलो">Available: 80 kg</span>
-                            </div>
-                            <div class="product-price">NPR 60/kg</div>
-                            <div class="product-seller" data-en="Seller: Santosh Rana" data-ne="बिक्रेता: सन्तोष राणा">Seller: Santosh Rana</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="grains">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1607623488235-e2e3c31e0c93?w=400&h=300&fit=crop" alt="Red Lentils" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Grains" data-ne="अन्न">Grains</div>
-                            <div class="product-name" data-en="Red Lentils" data-ne="रातो दाल">Red Lentils</div>
-                            <div class="product-details">
-                                <span data-en="Available: 120 kg" data-ne="उपलब्ध: १२० किलो">Available: 120 kg</span>
-                            </div>
-                            <div class="product-price">NPR 140/kg</div>
-                            <div class="product-seller" data-en="Seller: Gita Ghimire" data-ne="बिक्रेता: गीता घिमिरे">Seller: Gita Ghimire</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
-                        </div>
-                    </div>
-
-                    <div class="product-card" data-category="grains">
-                        <div class="product-image"><img src="https://images.unsplash.com/photo-1589927986089-35812388d1f4?w=400&h=300&fit=crop" alt="Black Beans" class="product-img"></div>
-                        <div class="product-info">
-                            <div class="product-category" data-en="Grains" data-ne="अन्न">Grains</div>
-                            <div class="product-name" data-en="Black Beans" data-ne="कालो मास">Black Beans</div>
-                            <div class="product-details">
-                                <span data-en="Available: 90 kg" data-ne="उपलब्ध: ९० किलो">Available: 90 kg</span>
-                            </div>
-                            <div class="product-price">NPR 160/kg</div>
-                            <div class="product-seller" data-en="Seller: Mohan Rijal" data-ne="बिक्रेता: मोहन रिजाल">Seller: Mohan Rijal</div>
-                            <button class="product-btn" data-en="Add to Cart" data-ne="कार्टमा थप्नुहोस्">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Farmer View -->
-            <div id="farmerView" class="marketplace-view">
-                <div class="farmer-panel">
-                    <div class="add-product-section">
-                        <h3 data-en="Add New Product" data-ne="नयाँ उत्पादन थप्नुहोस्">Add New Product</h3>
-                        <form id="addProductForm" class="product-form">
-                            <div class="form-group">
-                                <label data-en="Product Name" data-ne="उत्पादनको नाम">Product Name</label>
-                                <input type="text" id="productName" placeholder="e.g., Fresh Tomatoes" required>
-                            </div>
-
-                            <div class="form-group">
-                                <label data-en="Category" data-ne="श्रेणी">Category</label>
-                                <select id="productCategory" required>
-                                    <option value="">Select Category</option>
-                                    <option value="vegetables" data-en="Vegetables" data-ne="तरकारी">Vegetables</option>
-                                    <option value="fruits" data-en="Fruits" data-ne="फलफूल">Fruits</option>
-                                    <option value="grains" data-en="Grains" data-ne="अन्न">Grains</option>
-                                    <option value="other" data-en="Other" data-ne="अन्य">Other</option>
-                                </select>
-                            </div>
-
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label data-en="Price (NPR/kg)" data-ne="मूल्य (NPR/kg)">Price (NPR/kg)</label>
-                                    <input type="number" id="productPrice" placeholder="80" required>
-                                </div>
-
-                                <div class="form-group">
-                                    <label data-en="Quantity (kg)" data-ne="मात्रा (kg)">Quantity (kg)</label>
-                                    <input type="number" id="productQuantity" placeholder="50" required>
-                                </div>
-                            </div>
-
-                            <div class="form-group">
-                                <label data-en="Description" data-ne="विवरण">Description</label>
-                                <textarea id="productDescription" rows="3" placeholder="Add details about your product..."></textarea>
-                            </div>
-
-                            <div class="form-group">
-                                <label data-en="Product Image" data-ne="उत्पादन छवि">Product Image</label>
-                                <input type="file" id="productImage" accept="image/*">
-                            </div>
-
-                            <button type="submit" class="submit-btn" data-en="Add Product" data-ne="उत्पादन थप्नुहोस्">Add Product</button>
-                        </form>
-                    </div>
-
-                    <div class="farmer-products-section">
-                        <h3 data-en="My Products" data-ne="मेरो उत्पादनहरू">My Products</h3>
-                        <div id="farmerProductsList" class="farmer-products-list">
-                            <!-- Sample farmer's products -->
-                            <div class="farmer-product-item">
-                                <div class="product-item-info">
-                                    <div class="product-item-name">Fresh Tomatoes</div>
-                                    <div class="product-item-details">
-                                        <span>NPR 80/kg</span>
-                                        <span>•</span>
-                                        <span>50 kg available</span>
-                                    </div>
-                                </div>
-                                <div class="product-item-actions">
-                                    <button class="edit-btn" data-en="Edit" data-ne="सम्पादन">Edit</button>
-                                    <button class="delete-btn" data-en="Delete" data-ne="मेटाउनुहोस्">Delete</button>
-                                </div>
-                            </div>
-                        </div>
+                        <div class="card-value">&lt;2s</div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/supabase-config.js"></script>
-    <script src="js/gemini-ai.js"></script>
-    <script src="script.js"></script>
+    <!-- Features Section -->
+    <section class="features section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Powerful AI Capabilities</h2>
+                <p class="section-description">
+                    Advanced machine learning technology designed to help you understand
+                    and care for your plants better than ever before.
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3 class="feature-title">Instant Plant ID</h3>
+                    <p class="feature-description">
+                        Identify over 10,000+ plant species instantly using your smartphone
+                        camera. Get accurate results in seconds with our advanced AI model.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="feature-title">Disease Detection</h3>
+                    <p class="feature-description">
+                        Early detection of plant diseases and pests. Receive treatment
+                        recommendations and preventive measures to protect your crops.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="feature-title">Care Guidance</h3>
+                    <p class="feature-description">
+                        Get personalized watering schedules, fertilization tips, and optimal
+                        growing conditions for each identified plant species.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works section" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Simple Process</span>
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-description">
+                    Get started in three simple steps and unlock the power of AI for your agricultural needs.
+                </p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Capture Photo</h3>
+                    <p class="step-description">
+                        Take a clear photo of any plant, leaf, or crop using your smartphone camera.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">AI Analysis</h3>
+                    <p class="step-description">
+                        Our advanced AI instantly analyzes the image to identify the plant and detect any issues.
+                    </p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Get Insights</h3>
+                    <p class="step-description">
+                        Receive detailed information, care tips, and actionable recommendations immediately.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Impact</span>
+                <h2 class="section-title">Trusted by Farmers Worldwide</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">1K+</div>
+                    <div class="stat-label">Plant Species</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">1K+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">98.5%</div>
+                    <div class="stat-label">Accuracy Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">1K+</div>
+                    <div class="stat-label">Plants Identified</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Transform Your Farming?</h2>
+                <p class="cta-description">
+                    Join thousands of farmers using AI to grow healthier crops and increase productivity.
+                </p>
+                <button class="btn cta-button">
+                    <a href="./login.html">Get Started</a>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="logo.png" alt="Digital Krishi" class="logo-img">
+                        <span class="logo-text">Digital Krishi</span>
+                    </div>
+
+                </div>
+                <div class="footer-section">
+                    <h3>Product</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Mobile App</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Digital Krishi. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="landing.js"></script>
 </body>
+
 </html>

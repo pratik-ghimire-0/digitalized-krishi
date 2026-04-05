@@ -82,7 +82,7 @@ class AuthManager {
 
             if (error) throw error;
 
-            window.location.href = 'index.html';
+            window.location.href = 'dashboard.html';
         } catch (error) {
             errorEl.textContent = error.message;
         }
@@ -125,7 +125,7 @@ class AuthManager {
             const { error } = await this.supabase.auth.signInWithOAuth({
                 provider,
                 options: {
-                    redirectTo: window.location.origin + '/index.html'
+                    redirectTo: window.location.origin + '/dashboard.html'
                 }
             });
 
